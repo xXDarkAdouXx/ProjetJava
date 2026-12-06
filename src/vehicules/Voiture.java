@@ -1,17 +1,30 @@
 package vehicules;
 import interfaces.Maintenable;
 
+/** Voiture de location. Remise de 10 % pour une location de 7 jours ou plus. */
 public class Voiture extends Vehicule implements Maintenable {
     private int nombrePlaces;
     private String typeCarburant;
     private boolean boiteAutomatique;
     private int kmProchainEntretien = KM_ENTRE_ENTRETIENS;
 
+    /** Crée une voiture par défaut. */
     public Voiture() {
         this("N/A", "N/A", "N/A", 0.0, 0, "N/A", false);
         System.out.println("Constructeur par défaut Voiture appelé");
     }
 
+    /**
+     * Crée une voiture.
+     *
+     * @param immatriculation  immatriculation unique
+     * @param marque           marque
+     * @param modele           modèle
+     * @param tarifJournalier  tarif par jour en euros
+     * @param nombrePlaces     nombre de places
+     * @param typeCarburant    type de carburant (Essence, Diesel...)
+     * @param boiteAutomatique true si boîte automatique
+     */
     public Voiture(String immatriculation, String marque, String modele, double tarifJournalier, int nombrePlaces, String typeCarburant, boolean boiteAutomatique){
         super(immatriculation, marque, modele, tarifJournalier);
         this.nombrePlaces = nombrePlaces;
@@ -20,6 +33,11 @@ public class Voiture extends Vehicule implements Maintenable {
         System.out.println("Constructeur d'initialisation Voiture appelé");
     }
 
+    /**
+     * Crée une copie d'une voiture existante.
+     *
+     * @param v la voiture à copier
+     */
     public Voiture(Voiture v) {
         super(v);
         this.nombrePlaces = v.nombrePlaces;
@@ -54,6 +72,12 @@ public class Voiture extends Vehicule implements Maintenable {
                 boiteAutomatique ? "automatique" : "manuelle");
     }
 
+    /**
+     * Tarif = tarif journalier x nbJours, avec 10 % de remise si nbJours &gt;= 7.
+     *
+     * @param nbJours durée de la location en jours
+     * @return le tarif en euros
+     */
     @Override
     public double calculerTarifLocation(int nbJours) {
         if(nbJours >= 7){
